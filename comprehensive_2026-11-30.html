@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 消费市场综合每周情报 · 第40期 · 11月第5周</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #8b5cf6;
+            --accent2: #ec4899;
+            --bg: #f5f3ff;
+            --text-primary: #1e1b4b;
+            --text-secondary: #4c4a6a;
+            --card-radius: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 0 0 60px;
+        }
+        .header {
+            background: linear-gradient(135deg, #6366f1 0%, #7c3aed 40%, #db2777 100%);
+            padding: 36px 20px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute; top: -40px; right: -40px;
+            width: 200px; height: 200px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+        .header::after {
+            content: '';
+            position: absolute; bottom: -60px; left: 30%;
+            width: 160px; height: 160px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+        .header-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+        .header .issue-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.9);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .header h1 {
+            color: #fff;
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 8px;
+        }
+        .header .subtitle { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+        .header .meta { color: rgba(255,255,255,0.6); font-size: 0.78rem; margin-top: 6px; }
+        .back-btn-top { text-align: left; padding: 10px 14px 0; max-width: 780px; margin: 0 auto; }
+        .back-btn-top a { display: inline-block; background: #e8eaf6; color: #1a237e; text-decoration: none; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid #c5cae9; }
+        .container {
+            max-width: 860px;
+            margin: 16px auto 0;
+            padding: 0 16px;
+            position: relative;
+            z-index: 2;
+        }
+        .section { margin-bottom: 28px; }
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 14px;
+            padding-left: 12px;
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .data-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .data-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            padding: 18px 14px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(99,102,241,0.08);
+            border: 1px solid rgba(99,102,241,0.06);
+            transition: transform 0.2s;
+        }
+        .data-card:hover { transform: translateY(-3px); box-shadow: 0 4px 16px rgba(99,102,241,0.15); }
+        .data-card .value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #db2777);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .data-card .label { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; }
+        .data-card .change { font-size: 0.72rem; margin-top: 2px; font-weight: 600; }
+        .change.up { color: #dc2626; }
+        .change.down { color: #059669; }
+        .summary-box {
+            background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 100%);
+            border-radius: var(--card-radius);
+            padding: 20px;
+            border: 1px solid rgba(139,92,246,0.12);
+            line-height: 1.8;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+        }
+        .summary-box strong { color: var(--primary-dark); }
+        .news-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border-left: 3px solid var(--primary);
+        }
+        .news-card .tag {
+            display: inline-block;
+            background: rgba(99,102,241,0.1);
+            color: var(--primary-dark);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .news-card .tag.home { background: rgba(14,165,233,0.1); color: #0369a1; }
+        .news-card .tag.digital { background: rgba(168,85,247,0.1); color: #7e22ce; }
+        .news-card .tag.auto { background: rgba(220,38,38,0.1); color: #b91c1c; }
+        .news-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
+        .news-card p { font-size: 0.88rem; line-height: 1.75; color: var(--text-secondary); }
+        .news-card .source { font-size: 0.72rem; color: #94a3b8; margin-top: 6px; }
+        .news-card .source a { color: var(--primary); text-decoration: none; }
+        .topic-card {
+            background: #fff;
+            border-radius: var(--card-radius);
+            padding: 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .topic-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--primary-dark); }
+        .topic-card p { font-size: 0.88rem; line-height: 1.75; color: var(--text-secondary); margin-bottom: 12px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+        table th {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            padding: 10px 8px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+        table th:first-child { border-radius: 8px 0 0 0; }
+        table th:last-child { border-radius: 0 8px 0 0; }
+        table td { padding: 9px 8px; border-bottom: 1px solid #f1f5f9; color: var(--text-secondary); }
+        table tr:hover td { background: #f8f7ff; }
+        .table-note { font-size: 0.72rem; color: #94a3b8; margin-top: 8px; line-height: 1.6; }
+        .brand-list { display: grid; gap: 10px; }
+        .brand-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+            border-left: 3px solid var(--accent);
+        }
+        .brand-item .brand-name { font-weight: 700; font-size: 0.9rem; color: var(--primary-dark); margin-bottom: 4px; }
+        .brand-item .brand-desc { font-size: 0.82rem; line-height: 1.7; color: var(--text-secondary); }
+        .outlook-list { list-style: none; }
+        .outlook-list li {
+            background: #fff;
+            border-radius: 12px;
+            padding: 14px 16px 14px 48px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            position: relative;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+        }
+        .outlook-list li::before {
+            content: attr(data-num);
+            position: absolute;
+            left: 14px;
+            top: 16px;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        .source-list {
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+        .source-list a { color: var(--primary); text-decoration: none; word-break: break-all; }
+        .footer {
+            background: linear-gradient(135deg, #4c1d95, #6366f1);
+            color: rgba(255,255,255,0.85);
+            padding: 24px 16px;
+            text-align: center;
+            margin-top: 32px;
+        }
+        .footer .footer-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+        .footer .footer-desc { font-size: 0.76rem; color: rgba(255,255,255,0.55); }
+        .footer .back-home { margin-top: 12px; }
+        .footer .back-home a { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35); color: #fff; text-decoration: none; padding: 6px 18px; border-radius: 20px; font-size: 13px; }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.3rem; }
+            .data-cards { grid-template-columns: repeat(2, 1fr); }
+            table { font-size: 0.75rem; }
+            table th, table td { padding: 7px 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="back-btn-top"><a href="index.html">← 返回往期目录</a></div>
+    <div class="header">
+        <div class="header-inner">
+            <span class="issue-badge">第40期 · 2026年11月第5周</span>
+            <h1>📊 消费市场综合每周情报</h1>
+            <p class="subtitle">家电 · 数码 · 汽车 三大行业全景洞察</p>
+            <p class="meta">盛世消费体验研究院 · 2026年11月30日</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 数据速览 -->
+        <div class="section">
+            <div class="section-title">📈 数据速览</div>
+            <div class="data-cards">
+                <div class="data-card">
+                    <div class="value">73.2%</div>
+                    <div class="label">11月上半月新能源渗透率</div>
+                    <div class="change up">创历史新高</div>
+                </div>
+                <div class="data-card">
+                    <div class="value">5806万</div>
+                    <div class="label">Q3中国智能手机出货</div>
+                    <div class="change down">同比-15.2%</div>
+                </div>
+                <div class="data-card">
+                    <div class="value">2万亿+</div>
+                    <div class="label">以旧换新累计带动销售额</div>
+                    <div class="change up">惠及超2.5亿人次</div>
+                </div>
+                <div class="data-card">
+                    <div class="value">30.19万</div>
+                    <div class="label">比亚迪11月新能源销量</div>
+                    <div class="change up">乘用车同比+31%</div>
+                </div>
+                <div class="data-card">
+                    <div class="value">30.2%</div>
+                    <div class="label">Q3高端机(600美元+)份额</div>
+                    <div class="change up">上年同期23.1%</div>
+                </div>
+                <div class="data-card">
+                    <div class="value">53%</div>
+                    <div class="label">2026中国AI手机渗透率</div>
+                    <div class="change up">首次过半</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 核心摘要 -->
+        <div class="section">
+            <div class="section-title">💡 核心摘要</div>
+            <div class="summary-box">
+                本周三大行业共同指向一条主线：<strong>「政策收官 + 高端化求生 + 出海对冲」</strong>。家电端，以旧换新进入12月31日收官倒计时，2026年以来累计带动相关品类销售额超2万亿元、惠及超2.5亿人次，双11期间AI智能家电销量占比逼近七成、一级能效产品超九成，苏宁洗地机器人、多筒洗衣机、智能烟灶套装销售额分别增长55%、39%、61%，但三季度家电大盘零售额仍同比-10%，白电三巨头Q3利润裂口扩大至近70个百分点。数码端，Q3中国智能手机出货5806万台、同比-15.2%，创有记录以来最大单季跌幅之一，但600美元以上高端机份额从23.1%升至30.2%，折叠屏出货却连续四个季度下滑，AI手机渗透率首次过半达53%。汽车端，11月上半月新能源渗透率飙至73.2%创历史新高，全月预计70.6%首破七成，比亚迪11月销30.19万辆、乘用车同比+31%，10月出口106.6万辆、同比+60.2%连续五个月破百万。<strong>总量收缩之下，结构升级与海外市场成为穿越周期的两张牌。</strong>
+            </div>
+        </div>
+
+        <!-- 市场大势 -->
+        <div class="section">
+            <div class="section-title">🔥 市场大势</div>
+
+            <div class="news-card">
+                <span class="tag home">🏠 家电</span>
+                <h3>以旧换新进入收官倒计时：累计撬动超2万亿，AI家电占比逼近七成</h3>
+                <p>随着2026年消费品以旧换新补贴政策进入收官阶段，年末家电市场持续升温。商务部数据显示，2026年以来以旧换新政策累计带动相关品类销售额超2万亿元、惠及超2.5亿人次，参与政策的线下门店超73.6万家、同比增长37.1%，上半年资金撬动比提升至1:10.3，即每投入1元补贴撬动逾10元社会消费。双11期间政策与平台大促叠加效应显著：苏宁易购数据显示AI智能家电销量占家电销售总额比重接近七成，一级能效或水效产品销售占比超九成，其中洗地机器人、多筒洗衣机、智能烟灶套装销售额同比分别增长55%、39%、61%。淘宝天猫开卖4小时国补覆盖的3C数码品类同比增长超4倍、手机品类增长超9倍。湖北宜昌截至11月18日家电以旧换新总销售额达12.78亿元。需要注意的是，消费者须在12月31日24点前完成下单支付，商家须在2027年1月15日前上报材料，年末订单暴增下送装与审核均可能排队拥堵。</p>
+                <div class="source">来源：<a href="https://news.qq.com/rain/a/20261112A0AQ6P00">腾讯新闻</a> · <a href="https://finance.sina.com.cn/jjxw/2026-11-02/doc-inixiynx9296881.shtml">新华财经</a> · <a href="https://www.yichang.gov.cn/html/zhengwuyizhantong/zhengwuzixun/jinriyaowen/2026/1123/1080619.html">宜昌市人民政府</a></div>
+            </div>
+
+            <div class="news-card">
+                <span class="tag digital">📱 数码</span>
+                <h3>Q3中国手机出货-15.2%创最大单季跌幅，高端份额升至30.2%、折叠屏连续四季下滑</h3>
+                <p>IDC最新报告显示，2026年第三季度中国智能手机市场出货量约5806万台、同比下降15.2%，相较上半年约4%的同比降幅，下半年下滑速度进一步加快，存储及其他元器件成本大涨引发的终端涨价与配置调整已明显抑制消费需求。与之形成鲜明对照的是结构分化：600美元以上高端机型份额从上年同期的23.1%升至30.2%，华为Q3中国出货量同比增长17.3%、份额21.1%，成为头部厂商中唯一双位数增长者，而OPPO、小米、荣耀、vivo分别下滑17.6%、20.4%、24.2%、24.9%。折叠屏则持续遇冷——Q3出货仅177万台、同比-32.7%，已连续四个季度同比下滑，尽管华为Mate XT2、苹果iPhone Duo、三星W27起售价分别上调至19999元、15999元、18999元。TrendForce预计苹果全年折叠屏出货约500万部、占全球24.8%，但全球折叠屏出货仅同比增长0.5%，若剔除苹果，安卓阵营合计下滑超20%。</p>
+                <div class="source">来源：<a href="https://www.163.com/dy/article/LAVVKV25051481US.html">观察者网 / 网易</a> · <a href="https://www.sgpjbg.com.cn/searchtag/27485594.html">三个皮匠报告（IDC数据）</a></div>
+            </div>
+
+            <div class="news-card">
+                <span class="tag auto">🚗 汽车</span>
+                <h3>11月新能源渗透率预计70.6%首破七成，零售却低位运行、出口成唯一引擎</h3>
+                <p>乘联分会披露，11月狭义乘用车零售市场仍将低位运行，全月销量预计163万辆左右，其中新能源乘用车零售销量可达115万辆、渗透率预计达70.6%，单月首次突破七成关口。更激进的数据来自周度口径：11月上半月乘用车批发59.2万辆、零售44.7万辆，新能源渗透率高达73.2%、创2026年以来最高纪录。但乘联会强调，这一高位更多来自燃油车份额的加速收缩，而非总体需求扩张——国家统计局数据显示2026年1-10月汽车类零售额同比下降15.5%，10月当月降幅扩大至21.4%，11月上半月终端客流环比下降14.5%、新增订单下滑36.6%。增长几乎全部来自海外：中汽协数据显示10月汽车出口106.6万辆、同比+60.2%，新能源出口60.6万辆、同比增1.4倍，占比连续五个月超50%，1-10月累计出口927.1万辆、同比+65.1%。值得警惕的是，中国将于2027年把新能源车出口退税率从13%下调至9%，出口利润率面临直接挤压。</p>
+                <div class="source">来源：<a href="https://caifuhao.eastmoney.com/news/20261120111500283551480">乘联分会论坛</a> · <a href="https://evchuhai.com/market/china-nev-market-share-record">中国电动车出海资讯站</a> · <a href="https://www.sgpjbg.com/searchtag/27673405.html">中国新能源汽车月度跟踪报告</a></div>
+            </div>
+        </div>
+
+        <!-- 重点专题 -->
+        <div class="section">
+            <div class="section-title">🎯 重点专题</div>
+
+            <div class="topic-card">
+                <h3>专题一：白电三巨头Q3「利润裂口」近70个百分点——出海与液冷成两条求生主线</h3>
+                <p>随着三季报披露完毕，中国家电行业呈现清晰的结构性分野。以美的、格力、海尔为代表的三大白电龙头前三季度合计营收约6457亿元，但利润表现天差地别。美的是唯一实现营收、归母净利润双增的企业，前三季度营收3690.87亿元、同比+1.2%，归母净利润413.93亿元、同比+9.27%；海尔智家营收2218.19亿元、同比-5.23%，归母净利润149.99亿元、同比-13.67%；格力电器压力最大，营收1265.44亿元、同比-8.1%，归母净利润172.74亿元、同比-19.51%，Q3单季归母净利润39.96亿元、同比大幅下滑43.31%，创上市以来同期最大盈利跌幅。</p>
+                <p>裂口的根源不在经营能力，而在业务结构。美的的缓冲来自海外自主品牌（OBM）收入增长超20%，显著高于整体增速——从过去赚加工费的OEM贴牌，转向掌握定价权的自主品牌出口，叠加东南亚、中东、南美的本地化产能（泰国微波炉与电饭煲产线本地采购率超65%），海外增量利润覆盖了国内的成本挤压。海尔的高海外占比带来韧性也放大汇率风险，人民币升值导致大额汇兑净损失，叠加全球供应链重构一次性支出吞噬利润。格力则受制于空调单一品类与海外短板，上半年海外收入同比下滑21.98%，是三巨头中海外业务持续走弱的一家。压力之下，依托制冷暖通技术切入算力液冷成为共同选择：格力已完成氟系统、水系统、液冷系统全技术路线覆盖，拿下中国移动、中国铁塔温控集采超3亿元订单。</p>
+                <table>
+                    <tr>
+                        <th>企业</th>
+                        <th>前三季度营收</th>
+                        <th>同比</th>
+                        <th>归母净利</th>
+                        <th>同比</th>
+                        <th>Q3扣非净利同比</th>
+                    </tr>
+                    <tr>
+                        <td>美的集团</td>
+                        <td>3690.87亿元</td>
+                        <td>+1.2%</td>
+                        <td>413.93亿元</td>
+                        <td>+9.27%</td>
+                        <td>-15.7%</td>
+                    </tr>
+                    <tr>
+                        <td>海尔智家</td>
+                        <td>2218.19亿元</td>
+                        <td>-5.23%</td>
+                        <td>149.99亿元</td>
+                        <td>-13.67%</td>
+                        <td>-32.2%</td>
+                    </tr>
+                    <tr>
+                        <td>格力电器</td>
+                        <td>1265.44亿元</td>
+                        <td>-8.1%</td>
+                        <td>172.74亿元</td>
+                        <td>-19.51%</td>
+                        <td>-44.3%</td>
+                    </tr>
+                    <tr>
+                        <td>行业大盘（奥维云网）</td>
+                        <td>零售额同比</td>
+                        <td>-10.0%</td>
+                        <td>SW家电Q3净利</td>
+                        <td>-12.8%</td>
+                        <td>白电Q3营收-6.7%</td>
+                    </tr>
+                </table>
+                <p class="table-note">注：美的账面增长含非经常性损益（占当期净利近三成）与费用压缩贡献，主业增长乏力。数据来源：三家公司2026年三季报、银河证券行业动态、奥维云网、BT财经。</p>
+                <p>结论是：当行业从「增量分成」切换到「存量再分配」，<strong>品类宽度、地域宽度与业务宽度，就是抗周期的三道护城河</strong>。谁把鸡蛋放在一个品类、一个市场里，谁就在周期底部被放大波动。这解释了为什么头部企业一边收缩低端出货、一边押注海外OBM与算力液冷——不是赚快钱，而是为下一轮下行准备另一张牌。</p>
+            </div>
+
+            <div class="topic-card">
+                <h3>专题二：存储超级周期贯穿三大行业——「高端化求生」成为共同答案</h3>
+                <p>如果说2026年有一条贯穿家电、数码、汽车三大行业的暗线，那就是存储涨价与成本上行。数码端受冲击最直接：2026年Q2智能手机内存价格环比涨幅超80%，去年同期12+256GB组合内存采购价仅500元、今年涨至2200元、同比上涨340%，存储组合已超越SoC成为手机成本最高的单一元器件；低端机型BOM成本同比激增70%、中端上涨52%、高端旗舰接近50%。高通自9月1日起上调全产品线价格、涨幅达两位数百分比。IDC预计下半年中国智能手机出货同比降幅可能扩大至20%左右，二手手机市场则将同比增长20%、突破1亿台。</p>
+                <p>面对成本冲击，三大行业不约而同选择了「高端化 + 结构升级」这条路径。数码端主动砍掉低端机、向中高端集中资源：小米智能手机全球ASP同比大增39.8%、6000元以上价位市占率提升1.2个百分点；家电端AI家电、一级能效、成套智慧方案成为换新主力，把「低价清库存」改写为「消费结构向上迁移」；汽车端则依靠出口与高端车型对冲国内价格战。存储涨价本质上是一次行业洗牌——它把缺乏定价权、只做低端组装的厂商挤出市场，同时把资源向有技术溢价、有品牌溢价、有海外渠道的头部集中。</p>
+                <table>
+                    <tr>
+                        <th>行业</th>
+                        <th>成本/价格冲击</th>
+                        <th>高端化应对</th>
+                        <th>结构性结果</th>
+                    </tr>
+                    <tr>
+                        <td>📱 数码</td>
+                        <td>Q2内存环比涨超80%，12+256GB同比+340%</td>
+                        <td>砍低端、冲高端，ASP同比+39.8%</td>
+                        <td>高端份额30.2%，二手市场破1亿台</td>
+                    </tr>
+                    <tr>
+                        <td>🏠 家电</td>
+                        <td>铜铝/塑料/制冷剂/存储涨价，人民币升值</td>
+                        <td>AI家电占比近七成，一级能效超九成</td>
+                        <td>成套换新客单价提升，结构向上迁移</td>
+                    </tr>
+                    <tr>
+                        <td>🚗 汽车</td>
+                        <td>国内零售-15.5%，2027出口退税降至9%</td>
+                        <td>高端车型+海外本地化对冲价格战</td>
+                        <td>出口连续5月破百万，头部集中度提升</td>
+                    </tr>
+                </table>
+                <p class="table-note">数据来源：三个皮匠报告（IDC成本数据）、IDC、中国金融信息网、腾讯新闻消费电子产业链汇总、中汽协、乘联分会。</p>
+                <p>对消费者而言，「加价买更好的」正在成为被动选择；对企业而言，<strong>能否把成本上涨转化为可感知的产品价值，决定了谁能留住用户</strong>。当低端市场被压缩、二手市场壮大，产品定义阶段就必须把「成本—价值—定价」这三个变量算清楚，而不是简单把涨价转嫁给用户。</p>
+            </div>
+        </div>
+
+        <!-- 品牌/企业动态 -->
+        <div class="section">
+            <div class="section-title">🏢 品牌/企业动态</div>
+            <div class="brand-list">
+                <div class="brand-item">
+                    <div class="brand-name">🏠 美的集团 — 海外OBM增长超20%，三巨头中唯一「双增」</div>
+                    <div class="brand-desc">前三季度营收3690.87亿元、同比+1.2%，归母净利润413.93亿元、同比+9.27%，是白电三巨头中唯一营收净利双增的企业。核心支撑来自海外自主品牌收入增长超20%，显著高于公司整体增速，从OEM贴牌转向掌握定价权的品牌出海；产能端在泰国、印尼、埃及、南美建立本地化基地，泰国微波炉与电饭煲产线本地采购率超65%。同时通过收购土耳其Arçelik及Grundig完成欧洲中高端品牌矩阵搭建。不过需警惕账面隐忧：Q3单季营收同比-4.12%、扣非净利-15.7%，非经常性损益占当期净利近三成，利润增量更多来自费用压缩而非主业扩张。</div>
+                </div>
+                <div class="brand-item">
+                    <div class="brand-name">📱 小米集团 — Q3经调整净利-56.8%，用ASP+39.8%消化存储成本</div>
+                    <div class="brand-desc">11月24日发布三季报：Q3总收入1072.4亿元、同比-5.2%，净利润38.8亿元、低于市场预期，经调整净利润49亿元、同比大幅下降56.8%，毛利率从22.9%降至20.2%。卢伟冰称「可能是从业以来最难的一个季度」，但强调短期内存高价未影响对未来的投资。应对之策是主动减少低端机出货、冲高端：手机业务Q3收入456亿元、环比+8.2%，全球ASP同比大增39.8%，国内6000元以上价位市占率提升1.2个百分点；9月推出的首款阔折叠小米18 Fold起售价10999元、首销同比增超310%。公司今年AI投入160亿元，玄戒O3已量产应用于18 Fold，并计划2027年进军欧洲。</div>
+                </div>
+                <div class="brand-item">
+                    <div class="brand-name">🚗 比亚迪 — 11月30.19万辆同比+31%，Q3净利+28.08%</div>
+                    <div class="brand-desc">11月新能源汽车产量316510辆、销量301903辆，其中乘用车销量301378辆、同比增长31%，在10月全国新能源渗透率64.3%的行业背景下保持龙头地位。三季报表现稳健：Q3营收2214.88亿元、同比+13.59%，归母净利润100.20亿元、同比+28.08%，利润增速高于营收增速，反映盈利能力持续提升。海外市场加速拓展，新能源车在东南亚、欧洲、拉美份额稳步提升，11月出口预计18万-19万辆，匈牙利工厂产能爬坡顺利还将进一步增加。此外公司近日申请注册「海鲸」商标，对应海洋网首款MPV，补齐产品序列空白。</div>
+                </div>
+                <div class="brand-item">
+                    <div class="brand-name">🏠 格力电器 — Q3净利-43.31%创最大跌幅，押注液冷与出海求生</div>
+                    <div class="brand-desc">前三季度营收1265.44亿元、同比-8.1%，归母净利润172.74亿元、同比-19.51%，Q3单季归母净利润39.96亿元、同比下滑43.31%，毛利率同比回落5.62个百分点，创上市以来同期最大盈利跌幅。上半年格力空调全渠道零售台数份额32.8%、仍居国内龙头，但高度依赖空调单一品类与国内市场的结构短板在存量博弈中被放大，上半年海外收入同比下滑21.98%，是三巨头中海外业务持续走弱的一家。转型方向上，格力依托制冷技术切入算力液冷，已完成氟系统、水系统、液冷系统全技术路线覆盖，产品覆盖边缘机房到超算多元场景，并拿下中国移动、中国铁塔温控集采超3亿元订单，实现商业化落地。</div>
+                </div>
+                <div class="brand-item">
+                    <div class="brand-name">📱 华为 — Q3中国出货+17.3%，头部厂商中唯一双位数增长</div>
+                    <div class="brand-desc">在Q3中国智能手机市场整体出货同比-15.2%的寒冬中，华为逆势实现出货量同比增长17.3%、份额达21.1%，成为头部厂商中唯一录得双位数增长的品牌，与OPPO(-17.6%)、小米(-20.4%)、荣耀(-24.2%)、vivo(-24.9%)形成鲜明反差。高端化是核心支撑：华为三折叠Mate XT2起售价19999元重新定义折叠旗舰，鸿蒙系统AI能力持续深化，从「导入AI功能」走向「AI原生设计」。IDC指出，传统折叠形态创新边际效应递减，而率先落地阔折叠新形态的品牌凭借差异化体验取得更优表现，华为、苹果等头部厂商正推动市场关注度在2027年上半年修复。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 趋势展望 -->
+        <div class="section">
+            <div class="section-title">🔮 趋势展望</div>
+            <ul class="outlook-list">
+                <li data-num="1"><strong>家电：政策收官在即，Q4看AI与套系能否接棒</strong>：以旧换新12月31日截止，超2万亿累计销售额与1:10.3的撬动比已充分兑现政策红利，但2027年政策连续性存在不确定性。判断标准应从「销量增速」切换为「AI产品占比与套系客单价」——AI家电占比近七成、成套换新占比提升说明结构升级真实发生，这是后补贴时代唯一的确定性增量。</li>
+                <li data-num="2"><strong>数码：量减价增将延续到2027年，高端化从选择题变必答题</strong>：Q3出货-15.2%、下半年降幅或扩大至20%，而高端份额升至30.2%、AI手机渗透率达53%。存储成本冲击下，低端市场持续收缩、二手市场破亿台，厂商必须靠ASP提升与产品结构优化消化成本。折叠屏连续四季下滑提醒行业：靠涨价堆料撑不起规模，真正的增量在AI原生体验与新形态。</li>
+                <li data-num="3"><strong>汽车：渗透率破七成是里程碑，但内需筑底与出海承压并存</strong>：11月新能源渗透率预计70.6%、上半月一度达73.2%，但这是燃油车加速收缩的结果而非需求扩张，1-10月汽车类零售额-15.5%。2027年出口退税率从13%降至9%，出口利润率将被直接挤压，车企需从「卖出去」转向「本地化造、本地化服务」，匈牙利、西班牙等海外工厂的爬坡进度将成为关键变量。</li>
+                <li data-num="4"><strong>成本传导：存储超级周期下的「含存密度」成为产品定义硬约束</strong>：Q2手机内存环比涨超80%、存储超越SoC成最贵元器件，Smart家电、智能座舱同样高度依赖DRAM与NAND。具备自研芯片（华为、小米玄戒）、长协锁价能力的企业将获得结构性成本优势，缺乏定价权的中小厂商将加速出清。</li>
+                <li data-num="5"><strong>出海是三大行业共同答案，但下一阶段拼的是品牌而非出口量</strong>：美的海外OBM增长超20%、车企出口连续5月破百万、小米计划2027年进入欧洲。从OEM贴牌到自主品牌、从产品出口到本地化产能与渠道，2027年的分水岭将出现在海外零售能力与本地化盈利，而非出口数字本身。</li>
+            </ul>
+        </div>
+
+        <!-- 数据来源 -->
+        <div class="section">
+            <div class="section-title">📚 数据来源</div>
+            <div class="source-list">
+                1. 商务部 — 2026年消费品以旧换新累计销售额及门店数量数据<br>
+                2. 奥维云网 — 2026年前三季度家电大盘零售额数据<br>
+                3. 美的集团、海尔智家、格力电器 — 2026年第三季度报告<br>
+                4. 乘联分会 — 2026年11月乘用车零售预估及新能源渗透率数据<br>
+                5. 中汽协 — 2026年10月汽车出口及新能源汽车产销数据<br>
+                6. IDC — 2026年Q3中国智能手机出货量 / 高端机份额 / AI手机预测<br>
+                7. TrendForce — 2026年全球折叠屏手机出货预测<br>
+                8. 国家统计局 — 2026年1-10月社会消费品零售总额及汽车类零售额<br>
+                9. <a href="https://news.qq.com/rain/a/20261112A0AQ6P00">腾讯新闻 — 双11政府补贴惠及千家万户</a><br>
+                10. <a href="https://finance.sina.com.cn/jjxw/2026-11-02/doc-inixiynx9296881.shtml">新华财经 — 一笔「换新账」撬动万亿级市场</a><br>
+                11. <a href="https://www.yichang.gov.cn/html/zhengwuyizhantong/zhengwuzixun/jinriyaowen/2026/1123/1080619.html">宜昌市人民政府 — 家电以旧换新销售额超12亿元</a><br>
+                12. <a href="http://www.senn.com.cn/Item/25980.aspx">南方企业新闻网 — 2026年末家电市场迎新变化</a><br>
+                13. <a href="https://news.qq.com/rain/a/20261113A0D9GI00">腾讯新闻 — 白电三巨头三季报透视</a><br>
+                14. <a href="https://cdn.businesstimeschina.com.cn/articles/632506.html">BT财经 — 家电三季报：出海成对冲内需缓冲带</a><br>
+                15. <a href="https://m.10jqka.com.cn/20261103/c681379509.shtml">同花顺 / 银河证券 — 家电行业动态2026.10</a><br>
+                16. <a href="https://www.163.com/dy/article/LAVVKV25051481US.html">观察者网 — 国内折叠屏手机出货暴跌超30%</a><br>
+                17. <a href="https://finance.sina.com.cn/jjxw/2026-11-24/doc-inizwfrc4641107.shtml">新京报贝壳财经 — 小米三季报承压投资未来</a><br>
+                18. <a href="https://news.qq.com/rain/a/20261124A09BB600">腾讯新闻 — 消费电子行业产业链资讯汇总</a><br>
+                19. <a href="https://www.sgpjbg.com.cn/searchtag/27485594.html">三个皮匠报告 — 2026手机出货量核心数据</a><br>
+                20. <a href="https://caifuhao.eastmoney.com/news/20261120111500283551480">乘联分会论坛 — 11月狭义乘用车零售预计163万辆</a><br>
+                21. <a href="https://evchuhai.com/market/china-nev-market-share-record">中国电动车出海资讯站 — 11月上半月渗透率73.2%</a><br>
+                22. <a href="https://news.qq.com/rain/a/20261120A03K8U00">腾讯新闻 — 汽车早参（渗透率70.6%）</a><br>
+                23. <a href="https://www.sgpjbg.com/searchtag/27673405.html">三个皮匠报告 — 中国新能源汽车市场月度跟踪</a><br>
+                <br>
+                说明：本报告数据均来自公开信息与企业公告，统计口径以原始来源为准。不同机构对同一指标的口径存在差异（如折叠屏出货、智能手机出货量IDC与Counterpoint预测不一），正文已分别标注出处，引用时请注意区分。2026年为进行中年份，部分数据为机构预测值。
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-title">盛世消费体验研究院</div>
+        <div class="footer-desc">⭐ 第1周 | 🏠 家电行业情报 · ⭐ 第2周 | 📱 数码行业情报 · ⭐ 第3周 | 🚗 汽车市场情报 · ⭐ 第4周 | 📊 综合情报</div>
+        <div class="footer-desc">助您轻松掌握趋势，抢占市场先机！</div>
+        <div class="back-home"><a href="index.html">← 返回往期目录</a></div>
+    </div>
+</body>
+</html>
