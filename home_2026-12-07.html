@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 家电行业情报 | 2026年12月7日 第41期</title>
+    <style>
+        :root {
+            --primary-color: #1e88e5;
+            --secondary-color: #43a047;
+            --accent-color: #ff7043;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #546e7a;
+            --border-radius: 12px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(180deg, #f5f7fa 0%, #e4e8ec 100%);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        .back-btn-top { text-align: left; padding: 10px 14px 0; max-width: 780px; margin: 0 auto; }
+        .back-btn-top a { display: inline-block; background: #e8eaf6; color: #1a237e; text-decoration: none; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid #c5cae9; }
+        .container { max-width: 780px; margin: 0 auto; padding: 20px 16px 40px; }
+        header { background: var(--bg-gradient); color: white; padding: 30px 20px; border-radius: var(--border-radius); margin-bottom: 24px; box-shadow: var(--shadow); }
+        header h1 { font-size: 1.8rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        header .date { font-size: 0.95rem; opacity: 0.9; }
+        header .issue { display: inline-block; margin-top: 10px; background: rgba(255,255,255,0.2); padding: 4px 14px; border-radius: 14px; font-size: 0.8rem; }
+        .section { background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); }
+        .section h2 { font-size: 1.3rem; color: var(--primary-color); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #e3f2fd; display: flex; align-items: center; gap: 8px; }
+        .data-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 8px; }
+        .data-card { background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%); border-radius: 10px; padding: 16px 12px; text-align: center; transition: transform 0.2s; }
+        .data-card:hover { transform: translateY(-2px); }
+        .data-card .value { font-size: 1.42rem; font-weight: 700; color: var(--primary-color); }
+        .data-card .label { font-size: 0.76rem; color: var(--text-secondary); margin-top: 4px; }
+        .data-card .change { font-size: 0.82rem; margin-top: 4px; font-weight: 600; }
+        .change.up { color: #e53935; }
+        .change.down { color: #43a047; }
+        .summary-box { background: linear-gradient(135deg, #e8eaf6 0%, #fce4ec 100%); border-radius: 10px; padding: 18px; margin-bottom: 8px; }
+        .summary-box p { font-size: 0.95rem; color: var(--text-primary); line-height: 1.8; }
+        .summary-box ul { margin: 12px 0 0 18px; }
+        .summary-box li { font-size: 0.92rem; color: var(--text-primary); line-height: 1.8; margin-bottom: 6px; }
+        .news-item { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid #f0f0f0; }
+        .news-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .news-item h3 { font-size: 1.05rem; color: var(--text-primary); margin-bottom: 8px; }
+        .news-item .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px; }
+        .news-item p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8; }
+        .news-item .source { font-size: 0.8rem; color: var(--primary-color); margin-top: 6px; }
+        .news-item .source a { color: var(--primary-color); text-decoration: none; }
+        .topic-box { background: #f5f7fa; border-radius: 10px; padding: 18px; margin-bottom: 16px; border-left: 4px solid var(--accent-color); }
+        .topic-box h3 { font-size: 1.1rem; color: var(--text-primary); margin-bottom: 10px; }
+        .topic-box p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.86rem; }
+        table th { background: var(--primary-color); color: white; padding: 10px 8px; text-align: left; font-weight: 500; }
+        table th:first-child { border-radius: 8px 0 0 0; }
+        table th:last-child { border-radius: 0 8px 0 0; }
+        table td { padding: 10px 8px; border-bottom: 1px solid #e0e0e0; }
+        table tr:nth-child(even) { background: #f9f9f9; }
+        .table-caption { font-size: 0.78rem; color: var(--text-secondary); margin-top: -6px; margin-bottom: 12px; }
+        .brand-item { background: #fafbfc; border-radius: 10px; padding: 15px; margin-bottom: 14px; border: 1px solid #eceff1; }
+        .brand-item h3 { font-size: 1rem; color: var(--primary-color); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .brand-item p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8; }
+        .brand-item .tagline { display: inline-block; margin-top: 8px; background: #e3f2fd; color: #1565c0; font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; }
+        .trend-list { list-style: none; counter-reset: trend; }
+        .trend-list li { counter-increment: trend; position: relative; padding: 14px 14px 14px 46px; background: #f5f7fa; border-radius: 10px; margin-bottom: 12px; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8; }
+        .trend-list li::before { content: counter(trend); position: absolute; left: 14px; top: 14px; width: 22px; height: 22px; background: var(--primary-color); color: white; border-radius: 50%; font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+        .trend-list li strong { color: var(--text-primary); }
+        .sources { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.9; }
+        .sources a { color: var(--primary-color); text-decoration: none; }
+        .disclaimer { font-size: 0.78rem; color: #90a4ae; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e0e0e0; line-height: 1.8; }
+        .footer { background: linear-gradient(135deg, #2c3e50 0%, #1e88e5 100%); color: white; text-align: center; padding: 26px 20px; border-radius: var(--border-radius); margin-top: 8px; }
+        .footer p { font-size: 0.85rem; opacity: 0.9; margin-bottom: 6px; }
+        .footer .brand { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+        .footer .back-home { margin-top: 12px; }
+        .footer .back-home a { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35); color: #fff; text-decoration: none; padding: 6px 18px; border-radius: 20px; font-size: 13px; }
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.4rem; }
+            .section { padding: 16px; }
+            .section h2 { font-size: 1.12rem; }
+            .data-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .data-card .value { font-size: 1.18rem; }
+            table { font-size: 0.78rem; }
+            table th, table td { padding: 8px 6px; }
+        }
+    </style>
+</head>
+<body>
+<div class="back-btn-top"><a href="index.html">← 返回往期目录</a></div>
+<div class="container">
+    <header>
+        <h1>🏠 家电行业情报</h1>
+        <div class="date">2026年12月7日 · 12月第1周</div>
+        <div class="issue">盛世消费体验研究院 · 第 41 期</div>
+    </header>
+
+    <!-- 1. 数据速览 -->
+    <div class="section">
+        <h2>📊 数据速览</h2>
+        <div class="data-cards">
+            <div class="data-card">
+                <div class="value">8902亿元</div>
+                <div class="label">前10月家电音像类零售额</div>
+                <div class="change down">同比 -4.2%</div>
+            </div>
+            <div class="data-card">
+                <div class="value">893.65亿美元</div>
+                <div class="label">1—10月家电出口额</div>
+                <div class="change up">同比 +10.4%</div>
+            </div>
+            <div class="data-card">
+                <div class="value">+20.9%</div>
+                <div class="label">10月出口额增速</div>
+                <div class="change up">年内最强单月</div>
+            </div>
+            <div class="data-card">
+                <div class="value">-29.6%</div>
+                <div class="label">12月空调内销排产</div>
+                <div class="change down">主动砍单去库存</div>
+            </div>
+            <div class="data-card">
+                <div class="value">超50%</div>
+                <div class="label">AI家电渗透率(Q1)</div>
+                <div class="change up">年底预计达65%+</div>
+            </div>
+            <div class="data-card">
+                <div class="value">约90%</div>
+                <div class="label">三巨头行业利润占比</div>
+                <div class="change up">27家仅4家营利双增</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 核心摘要 -->
+    <div class="section">
+        <h2>📝 核心摘要</h2>
+        <div class="summary-box">
+            <p>2026年收官月，家电行业呈现"内销探底、外销冲高、政策退场"的三重变奏。国补进入12月31日统一截止的最后执行月，三年拉动效应递减已写在数据里：前10个月家电音像类零售额8902亿元、同比下降4.2%，双11空调零售额同比下滑17.7%。但出口成为最坚实的缓冲带——10月出口额89.56亿美元、同比大增20.9%，量价额三项齐升，累计增速连续三个月抬升。结构性亮点集中在AI与出海：一季度AI家电渗透率破50%、年底预计超65%，美的、海尔、格力三家拿走行业约90%的利润，头部与长尾的裂口进一步拉大。</p>
+            <ul>
+                <li><strong>政策拐点已至。</strong>国补三年从"拉动2700亿"到"撬动2.6万亿"再到"前三季度1.01亿台"，2027年政策接续成最大变量，12月下旬文件窗口值得紧盯。</li>
+                <li><strong>内外销剪刀差扩大。</strong>1—10月出口额+10.4%对内销-4.2%，12月排产"空调内销-29.6%、出口+22.7%"，企业主动砍内销、保出口。</li>
+                <li><strong>成本线转向利好。</strong>LME铜自10月高点回落8.21%，本月铜价指数-14.38%，铜铝钢价格下行有望在长协重签后修复利润。</li>
+                <li><strong>集中度创纪录。</strong>27家家电上市公司前三季度仅4家营利双增，三巨头利润占比约90%，"过冬方式"分化为ToB、全球化、品质定价三条路。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. 市场大势 -->
+    <div class="section">
+        <h2>📡 市场大势</h2>
+
+        <div class="news-item">
+            <h3>国补进入收官倒计时：三年拉动效应递减，12月31日统一截止</h3>
+            <div class="meta">2026年12月2日—7日 · 政策收官月</div>
+            <p>2026年12月，本轮消费品以旧换新进入最后一个执行月。山东、湖北、广东、四川、河北等地商务部门陆续明确补贴申报、发票开具、送装签收的时间节点，政策将在12月31日统一截止。与以往"抢券""摇号"的紧张不同，这一轮收官显得平静：额度不再秒空，平台领取节奏平稳，制造紧迫感的发放方式明显淡化。奥维云网研究创新部部长刘冀元表示，国补收尾会带来一定集中消费释放，但贡献有限，年底不会有明显"翘尾"。从三年轨迹看，拉动强度递减清晰：2024年八类家电销量逾6200万台、直接拉动消费近2700亿元；2025年以旧换新超1.29亿件、带动商品销售额逾2.6万亿元；进入2026年节奏明显放缓，前三季度累计约1.01亿台。前7个月限额以上高能效家电零售额增速仍超30%，说明补贴作用未消失，只是高度集中于绿色智能产品，不足以扭转大盘。今年以旧换新已惠及超2.8亿人次，江苏一省截至11月30日即使用补贴资金184.1亿元、拉动销售1969.8亿元。</p>
+            <div class="source">来源：<a href="https://news.qq.com/rain/a/20261207A04A4500" target="_blank">人民日报·江苏以旧换新</a>、<a href="https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN2026120208412498d4cdd2" target="_blank">国补收官观察</a></div>
+        </div>
+
+        <div class="news-item">
+            <h3>出口量价齐升：10月出口额增20.9%，累计增速连续三月抬升</h3>
+            <div class="meta">2026年11月中旬 · 海关总署数据</div>
+            <p>内疲软之下，出口成为家电板块最确定的上行催化。海关总署数据显示，2026年10月中国家电出口量4.02亿台、同比增长14.1%，出口额89.56亿美元、同比大增20.9%，出口均价22.30美元/台、同比提升5.9%，量、价、额三项同步走高，是年内最强单月表现。1—10月累计出口40.09亿台、同比增长8.0%，累计出口额893.65亿美元、同比增长10.4%，累计增速已连续三个月抬升；Q1—Q3出口金额同比分别增长1.5%、10.5%、16.0%，10月进一步升至20.9%，斜率持续向上。9—10月合计出口额同比增长26.4%至191.4亿美元。分区域看，1—8月欧洲出口184.3亿美元、同比增长20.7%体量最大，南美48.0亿美元增长16.8%，北美106.2亿美元增长8.8%，亚洲同比下降3.5%是唯一负增长大洲。清凉家电表现亮眼，上半年移动空调对欧盟出口210万台、同比大增62.9%。四季度出口基数偏低叠加海外渠道库存良性，高增长有望延续。</p>
+            <div class="source">来源：<a href="https://www.cs.com.cn/ssgs/01/2026/11/21/detail_2026112110053740.html" target="_blank">中证网·旺季出海推新</a>、<a href="https://finance.sina.com.cn/roll/2026-11-19/doc-inizfqei4346270.shtml" target="_blank">新浪财经·出口量价齐升</a></div>
+        </div>
+
+        <div class="news-item">
+            <h3>12月排产拐点：空调内销大砍29.6%，出口爆拉22.7%</h3>
+            <div class="meta">2026年11月28日 · 产业在线/国金证券</div>
+            <p>产业在线数据显示，2026年12月空冰洗合计排产3150万台，较上年同期生产实绩下降0.5%；其中家用空调1456万台、同比-1.5%，冰箱846万台、同比+1.3%，洗衣机848万台、同比-0.6%，三大品类同比均在1.5%以内。真正的变化藏在结构里：空调12月内销排产仅380万台、同比骤降29.6%，四季度排产较初期累计下修超过550万套，企业主动砍内销、去库存；而出口排产高达1076万台、同比增长22.7%，增速自9月的-11.7%逐月抬升，出口接力成为大盘"定海神针"。冰洗内销分别下降4.1%、2.4%，出口分别增长10.5%、下降0.2%。这条"内销让位于出口"的主线，与出口数据的持续走强互为印证。值得警惕的是，10月空调内销排产曾同比+3.1%，但报告明确指出终端并未同步回暖、属于"硬做库存"；11月+17.5%的高增则是去年近十年最低基数造成的"虚高"。连续三个月的排产解读共同指向一个判断：内销不是短期扰动，而是企业主动下修与去库存，渠道和终端尚无回暖信号。</p>
+            <div class="source">来源：<a href="https://data.eastmoney.com/report/zw_industry.jshtml?encodeUrl=te6KBV2v1B6rSvbjV1rhmyhjYmeENwAANTo39XkRjAY=" target="_blank">东方财富·国金证券12月排产研报</a>、<a href="https://caifuhao.eastmoney.com/news/20261128135136467662390" target="_blank">四季度白电排产拆解</a></div>
+        </div>
+    </div>
+
+    <!-- 4. 重点专题 -->
+    <div class="section">
+        <h2>🔍 重点专题</h2>
+
+        <div class="topic-box">
+            <h3>专题一：国补三年账本与2027政策空窗——补贴如何退场</h3>
+            <p>站在2026年12月的收官时点回望，以旧换新政策走完了从"爆发"到"退坡"的完整曲线。2024年八类家电销量逾6200万台、直接拉动消费近2700亿元，是政策效应的高峰起点；2025年全年家电以旧换新超过1.29亿件、一级能效产品占比超九成、带动相关商品销售额逾2.6万亿元，是拉动强度的顶点；进入2026年，前三季度家电以旧换新累计约1.01亿台，节奏明显放缓。奥维云网数据显示，前三季度家电市场（不含3C）零售额6041亿元、同比下降10%，一、二、三季度增速分别为-6.0%、-12.4%和-10.1%；国家统计局口径前10个月家电音像类零售额8902亿元、同比下降4.2%。两种口径虽数值不同，但方向一致：大盘仍在下行通道。</p>
+            <table>
+                <thead>
+                    <tr><th>年度</th><th>以旧换新规模</th><th>拉动/销售额</th><th>政策特征</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2024年</td><td>八类家电销量逾6200万台</td><td>直接拉动近2700亿元</td><td>政策启动、爆发式放量</td></tr>
+                    <tr><td>2025年</td><td>全年超1.29亿件</td><td>带动逾2.6万亿元</td><td>一级能效占比超九成、峰值</td></tr>
+                    <tr><td>2026年</td><td>前三季度约1.01亿台</td><td>高能效零售增速仍超30%</td><td>节奏放缓、结构集中</td></tr>
+                    <tr><td>2027年(预测)</td><td>尚未有官方文件</td><td>多方判断退坡延续</td><td>12月下旬政策窗口待观察</td></tr>
+                </tbody>
+            </table>
+            <div class="table-caption">数据来源：奥维云网、国家统计局、商务部公开数据及中信证券/申万宏源/东方证券研报整理。</div>
+            <p>12月31日之后，2026年政策到期，而2027年政策截至12月上旬尚无官方文件，中间可能出现一段"补贴停止、新政策未出、渠道观望"的空窗。从历史节奏看，2024—2025衔接是提前一个月出文件，2025—2026是12月29日成文、12月30日发布，按此推算2027年文件若在12月下旬出台则属正常，但"应该"不等于"一定"。机构判断已现分歧：中信证券认为2027年中央资金规模可能延续退坡、但品类范围与央地分担机制存在优化空间；申万宏源认为政策仍有望延续；东方证券认为连续三年补贴已对大宗耐用消费品形成透支、再出台大规模刺激概率较低；中信建投则判断内需仍处筑底期、出海是主要成长来源。对渠道而言，空窗期叠加需求淡季，1月的报表与零售数据比12月的板块涨幅更有分量。</p>
+        </div>
+
+        <div class="topic-box">
+            <h3>专题二：从"产品出海"到"品牌出海"——OBM改写增长逻辑</h3>
+            <p>如果说出海数量增长是2026年家电最确定的宏观叙事，那么OBM（自有品牌）的崛起则是微观层面最深刻的结构变化。海关总署数据显示，1—10月家电出口额893.65亿美元、同比增长10.4%，出口均价从Q1的20.90美元/台升至Q3的22.54美元/台、10月达22.30美元/台，"增量不增价"的旧特征正在被高端化、品牌化改写。美的的经历颇具代表性：上半年海外自有品牌业务收入已达智能家居海外收入的50%以上，是其出海历程的标志性节点；美的在全球拥有超600家子公司、41个研发中心、68个主要制造基地（其中45个在海外），业务遍及200多个国家和地区；上半年美国市场OBM收入同比增长24%，美的系家用空调在美国的销量份额达46%，在巴西保持行业第一。</p>
+            <table>
+                <thead>
+                    <tr><th>指标</th><th>数值</th><th>同比/说明</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1—10月出口额</td><td>893.65亿美元</td><td>+10.4%，连续三月增速抬升</td></tr>
+                    <tr><td>10月出口额</td><td>89.56亿美元</td><td>+20.9%，年内最强单月</td></tr>
+                    <tr><td>10月出口量</td><td>4.02亿台</td><td>+14.1%</td></tr>
+                    <tr><td>10月出口均价</td><td>22.30美元/台</td><td>+5.9%，量价齐升</td></tr>
+                    <tr><td>欧洲出口(1—8月)</td><td>184.3亿美元</td><td>+20.7%，体量最大</td></tr>
+                    <tr><td>美的海外OBM(上半年)</td><td>占智能家居海外收入50%+</td><td>美国OBM收入+24%</td></tr>
+                </tbody>
+            </table>
+            <div class="table-caption">数据来源：海关总署、中国证券报、报告网白电行业分析、公司三季报整理。</div>
+            <p>这条路径的底层逻辑是"用本地化对抗贸易摩擦"。头部企业在东南亚、墨西哥、欧洲布局本地化产能，把关税与贸易壁垒的被动应对，转成品牌全球扎根的主动布局。国金证券的判断是：美国需求仍有韧性、欧洲消费缓慢修复、新兴市场在渗透率提升与人口红利下延续性较强，中国企业研产销本土化体系逐步完善，OBM出海空间广阔。对行业而言，出口的"质"在改善——高能效产品、大容量冰箱、智能电视出口占比提升，与国内AI家电渗透率提升是同一套供给能力在两个市场的表达。这也解释了为何在申万家电指数前三季度下跌10.6%的背景下，美的股价却于11月创出历史新高、A+H总市值逼近7000亿元：市场愿意为"全球份额+自主品牌+高股息"的确定性支付溢价。</p>
+        </div>
+    </div>
+
+    <!-- 5. 品牌动态 -->
+    <div class="section">
+        <h2>🏢 品牌与企业动态</h2>
+
+        <div class="brand-item">
+            <h3>美的集团：股价创历史新高，OBM与ToB双引擎</h3>
+            <p>美的成为本轮家电板块最受关注的标的：11月16日股价刷新2021年2月以来历史高点，A+H股总市值逼近7000亿元；自2026年3月起至10月31日已回购1.45亿股（占总股本1.89%）且全部用于注销、减少注册资本。基本面支撑来自两条第二曲线：海外端，家电产品已出口至全球超200个国家和地区，三季度海外OBM营收同比增超20%，上半年海外OBM占智能家居海外收入比重已过半；ToB端，楼宇科技与机器人业务持续扩张。战略上，美的提出未来3年研发投入超600亿元、聚焦AI与具身智能，并升级"一张家电网、一个聪明大脑、一个开放平台"全屋智能战略。前三季度营收3690.87亿元、归母净利润413.93亿元、同比增长9.27%，是白电龙头中经营韧性的代表。</p>
+            <span class="tagline">关键词：历史新高 · OBM过半 · 600亿研发</span>
+        </div>
+
+        <div class="brand-item">
+            <h3>海尔智家：冰洗份额近半，连续18年全球第一</h3>
+            <p>海尔智家在冰洗品类建立起近乎不可撼动的壁垒：冰箱零售额份额47.7%、同比上升3.5个百分点，连续18年保持全球品牌零售量第一；洗衣机份额47%，同样接近半壁。海信（容声）16.4%、美的14.8%分列冰箱二三位，与海尔的差距不是靠单一促销或新品能够抹平——冰洗换机周期长达8至10年、决策高度依赖口碑，壁垒来自品牌认知、渠道深度与可靠性的长期叠加。智能化上，海尔推出L4级智能体套系Seeker，"人家+"家庭Agent持续落地。全球布局方面，海尔智家全球市场份额超18%位列第一，海外产能本地化稳步推进。三季报显示，公司前三季度营收2218.19亿元、归母净利润149.99亿元，短期虽受汇率与全球供应链重构一次性支出影响，但结构性亮点密集。</p>
+            <span class="tagline">关键词：冰箱47.7% · 18年全球第一 · L4套系</span>
+        </div>
+
+        <div class="brand-item">
+            <h3>格力电器：空调内销寒冬中坚守品质定价</h3>
+            <p>格力基本盘扎在空调内销，而这正是本轮四季度压力最集中的环节——12月空调内销排产同比骤降29.6%、Q4整体下修超550万套，格力承受的压力最为直接。三季报显示，格力前三季度营收1265.44亿元、同比下降8.1%，归母净利润172.74亿元、同比下降19.51%，其中Q3归母净利润39.96亿元、同比下滑43.31%，毛利率同比回落至约23.1%。公司在公告中直接将利润收缩归因于消费电器业务下降与原材料高企下"卷品质不卷价格"的定价坚守。亮点在于海外与品质认可：广交会展出的光伏直驱空调已获葡萄牙、沙特等国采购商洽商，共建"一带一路"市场自主品牌占比超85%；格力还把AI智慧大脑内置到空调中，作为全屋入口。在"铝代铜"争议中，格力多次正面回应无相关计划，坚持以短期利润换长期品质口碑。</p>
+            <span class="tagline">关键词：内销承压 · 品质定价 · 光伏空调</span>
+        </div>
+
+        <div class="brand-item">
+            <h3>AI家电与全屋智能：渗透率过半，"可信"成新考题</h3>
+            <p>中国家用电器协会《2026中国AI家电发展白皮书》显示，2026年一季度家电AI渗透率首次突破50%、彩电品类超70%，预计年底整体渗透率达65%以上；一季度AI家电市场规模同比飙升59.7%、销量突破3800万台，AI冰箱、AI集成灶、AI扫地机器人增速均在60%以上。全屋智能系统2026年市场规模约2800亿元、渗透率突破35%，IDC预计全年智能家居出货量突破3亿台。技术端，Matter 1.6于2026年6月发布，设备品类从初代41类翻倍至82类，NFC触碰配网成为焦点，跨生态互联进入实质突破。政策端，商务部等8部门《促进智能家居消费行动方案》明确加快制定互联互通强制性国标，国务院7月批准的"十五五"扩内需规划支持从智能单品向全屋智能迁移。渗透率过半后，行业考题已从"要不要做AI"转为"AI到底有没有用"。</p>
+            <span class="tagline">关键词：渗透率破50% · Matter 1.6 · 空间智能</span>
+        </div>
+
+        <div class="brand-item">
+            <h3>清洁电器与个护：以价换量，双11量额齐跌</h3>
+            <p>与白电出口高景气形成反差，清洁电器与个护小家电在10月遭遇"以价换量"的困境。久谦天猫月度数据显示，2026年10月扫地机线上销量46.84万台、同比下降8.31%，销额7.38亿元、同比下降28.07%，均价同比下降21.55%至1574.9元/台；洗地机线上销量35.06万台、同比下降18.14%，销额4.99亿元、同比下降34.05%，均价同比下降19.43%至1423.1元/台。额降幅显著大于量降幅，反映价格战对营收的侵蚀。个护方面，电吹风线上销量124.35万台、同比下降21.10%，但均价同比上升20.20%至285元/台，呈现"量减价增"的结构升级；电动剃须刀销量99.10万台、同比下降32.16%。奥维云网数据显示，双11周期（10月5日—11月15日）空调零售额169.7亿元、同比-17.7%，冰洗、厨卫、彩电、清洁电器等品类普遍同比下滑。小家电的低门槛与高SKU密度决定其难以复制空调、冰洗的寡头结构，反而更易被新品牌与跨界玩家侵蚀。</p>
+            <span class="tagline">关键词：以价换量 · 扫地机额降28% · 结构分化</span>
+        </div>
+    </div>
+
+    <!-- 6. 趋势展望 -->
+    <div class="section">
+        <h2>🔮 趋势展望</h2>
+        <ul class="trend-list">
+            <li><strong>政策空窗是2027年一季度最大变量。</strong>国补12月31日统一截止，2027年文件至12月上旬仍未落地。按历史节奏，文件若在12月下旬出台属正常，但节奏"应该"不等于"一定"。空窗期叠加需求淡季，1月零售与报表数据将比12月的板块上涨更能定调全年；政策资源大概率向需求透支较弱的品类和区域倾斜。</li>
+            <li><strong>出口仍是确定性最高的增量来源。</strong>10月出口额+20.9%、量价额齐升，累计增速连续三月抬升，四季度低基数叠加海外旺季补库，高景气有望延续。2027年排产的主要增量仍将来自出口，内销修复则取决于国补接续与库存去化进度。分区域看，欧洲、南美、北美补库是主支撑，亚洲能否止跌回升值得观察。</li>
+            <li><strong>成本红利兑现要看长协重签节奏。</strong>LME铜自10月初14294.5美元/吨跌至11月17日13121美元、下跌8.21%，本月铜价指数-14.38%，铝、冷轧板同步回落。但原材料从采购到企业需1—3个月传导，铜铝回调的利润红利能否在长协重签后兑现，是2027年利润修复的关键。</li>
+            <li><strong>集中度将继续向头部集中。</strong>27家上市公司前三季度仅4家营利双增，三巨头拿走约90%利润。美的以ToB与OBM、海尔以全球化与冰洗壁垒、格力以品质定价走出三条不同的过冬路径。缺乏规模、出海与AI能力的中长尾品牌，在补贴退坡与价格战中生存空间将进一步被压缩。</li>
+            <li><strong>AI从"入场券"走向"可信度"竞争。</strong>渗透率破50%后，无AI能力的产品正在被消费者直接略过；但下一阶段胜负手是"任务完成率"与场景体验，而非参数堆砌。Matter 1.6扩大设备品类、强制国标加速制定，互联互通痛点若能打通，全屋智能有望从2800亿元规模向2030年2.3万亿元的长期空间迈进。</li>
+        </ul>
+    </div>
+
+    <!-- 7. 数据来源说明 -->
+    <div class="section">
+        <h2>📚 数据来源说明</h2>
+        <div class="sources">
+            <p>本报告数据主要引自以下公开来源，均为2026年10月—12月公开信息：</p>
+            <p>· 零售大盘：国家统计局（前10月家电音像类零售额）、奥维云网（AVC）推总数据（前三季度家电市场不含3C零售额、双11周期数据）</p>
+            <p>· 出口数据：中国海关总署，2026年1—10月家用电器累计出口量、出口额及10月单月数据</p>
+            <p>· 排产数据：产业在线（ChinaIOL）2026年12月空冰洗排产及国金证券研报解读</p>
+            <p>· 以旧换新：商务部及江苏、山东、湖北、广东等地商务部门公开数据，人民日报报道</p>
+            <p>· AI与智能家居：中国家用电器协会《2026中国AI家电发展白皮书》、IDC、艾瑞研究院、中研普华、Matter 1.6标准公告</p>
+            <p>· 上市公司业绩：美的集团、海尔智家、格力电器2026年三季报及公开披露信息</p>
+            <p>· 原材料价格：LME铜铝、上海冷轧板卷、生意社基准价，截至2026年11月中下旬</p>
+            <p>· 小家电数据：久谦天猫月度监测数据（清洁电器、个护品类）</p>
+            <div class="disclaimer">
+                说明：本报告为盛世消费体验研究院基于公开信息整理的市场情报分析，仅供内部参考，不构成投资建议。部分数据为行业机构推总口径，与上市公司财报口径存在差异；同比增长率若无特别说明，均指同比名义增速。报告中的观点与判断基于截至2026年12月7日的公开信息，后续可能因政策调整、原材料价格波动等因素发生变化。
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="brand">盛世消费体验研究院</div>
+        <p>专业 · 前瞻 · 可执行的市场情报</p>
+        <p>报告期：2026年12月第1周 · 第 41 期</p>
+        <div class="back-home"><a href="index.html">← 返回往期目录</a></div>
+    </div>
+</div>
+</body>
+</html>
