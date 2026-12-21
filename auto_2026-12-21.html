@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚗 汽车市场每周情报 · 第52周 · 12月第3周</title>
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #9d0208;
+            --accent: #d00000;
+            --accent2: #ff7b00;
+            --bg: #fff5f2;
+            --text-primary: #2b1a1a;
+            --text-secondary: #5a4646;
+            --card-radius: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 0 0 60px;
+        }
+        .header {
+            background: linear-gradient(135deg, #e63946 0%, #9d0208 50%, #6a040f 100%);
+            padding: 36px 20px 28px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute; top: -40px; right: -40px;
+            width: 200px; height: 200px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+        .header::after {
+            content: '';
+            position: absolute; bottom: -60px; left: 30%;
+            width: 160px; height: 160px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 50%;
+        }
+        .header-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 1; }
+        .header .issue-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.9);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .header h1 {
+            color: white;
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+        .header .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .header .badge {
+            background: rgba(255,255,255,0.18);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        .main { max-width: 860px; margin: 0 auto; padding: 20px 16px; }
+        .back-btn-top { text-align: left; padding: 10px 14px 0; max-width: 780px; margin: 0 auto; }
+        .back-btn-top a { display: inline-block; background: #e8eaf6; color: #1a237e; text-decoration: none; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid #c5cae9; }
+        .summary-box {
+            background: linear-gradient(135deg, #e63946 0%, #9d0208 100%);
+            border-radius: var(--card-radius);
+            padding: 22px 24px;
+            color: white;
+            margin-bottom: 18px;
+        }
+        .summary-box h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; opacity: 0.85; letter-spacing: 0.5px; }
+        .summary-box p { font-size: 0.95rem; line-height: 1.85; }
+        .summary-box ul { margin: 10px 0 0 18px; }
+        .summary-box li { font-size: 0.92rem; line-height: 1.8; }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .data-card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 16px 12px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(230,57,70,0.08);
+            border-top: 3px solid var(--primary);
+        }
+        .data-card.v2 { border-top-color: var(--accent2); }
+        .data-card.v3 { border-top-color: #06d6a0; }
+        .data-card.v4 { border-top-color: #118ab2; }
+        .data-card.v5 { border-top-color: #9b5de5; }
+        .data-card.v6 { border-top-color: #f72585; }
+        .data-card .num { font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+        .data-card .label { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
+        .section-title {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 1.1rem; font-weight: 800;
+            margin: 26px 0 14px; color: var(--primary-dark);
+        }
+        .section-title::before { content: ''; width: 5px; height: 20px; background: linear-gradient(180deg, var(--primary), var(--accent2)); border-radius: 3px; }
+        .news-card {
+            background: white; border-radius: var(--card-radius);
+            padding: 20px 22px; margin-bottom: 14px;
+            box-shadow: 0 4px 14px rgba(230,57,70,0.06);
+        }
+        .news-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--primary-dark); line-height: 1.5; }
+        .news-card p { font-size: 0.9rem; line-height: 1.85; color: var(--text-secondary); }
+        .news-card .src { display: block; margin-top: 8px; font-size: 0.78rem; color: #118ab2; text-decoration: none; word-break: break-all; }
+        .topic-card {
+            background: white; border-radius: var(--card-radius);
+            padding: 22px 24px; margin-bottom: 16px;
+            box-shadow: 0 4px 14px rgba(230,57,70,0.06);
+        }
+        .topic-card h4 { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px; }
+        .topic-card p { font-size: 0.9rem; line-height: 1.85; color: var(--text-secondary); margin-bottom: 8px; }
+        .topic-tag { display: inline-block; background: #ffe3e0; color: var(--primary-dark); font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.82rem; }
+        th { background: linear-gradient(135deg, #e63946, #9d0208); color: white; padding: 9px 8px; text-align: left; font-weight: 600; white-space: nowrap; }
+        td { padding: 9px 8px; border-bottom: 1px solid #ffe3e0; color: var(--text-secondary); line-height: 1.6; }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background: #fffafa; }
+        .brand-card {
+            background: white; border-radius: var(--card-radius);
+            padding: 18px 22px; margin-bottom: 12px;
+            box-shadow: 0 4px 14px rgba(230,57,70,0.06);
+            border-left: 4px solid var(--primary);
+        }
+        .brand-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; color: var(--primary-dark); }
+        .brand-card p { font-size: 0.88rem; line-height: 1.8; color: var(--text-secondary); }
+        .trend-card {
+            background: linear-gradient(135deg, #2b1a1a 0%, #6a040f 100%);
+            border-radius: var(--card-radius);
+            padding: 22px 24px; color: white; margin-bottom: 16px;
+        }
+        .trend-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; opacity: 0.9; }
+        .trend-card li { font-size: 0.9rem; line-height: 1.9; margin-left: 18px; }
+        .source-box {
+            background: white; border-radius: var(--card-radius);
+            padding: 18px 22px; margin-top: 6px;
+            box-shadow: 0 4px 14px rgba(230,57,70,0.06);
+        }
+        .source-box h4 { font-size: 0.9rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+        .source-box p { font-size: 0.8rem; line-height: 1.8; color: var(--text-secondary); word-break: break-all; }
+        .footer {
+            background: linear-gradient(135deg, #9d0208, #6a040f);
+            border-radius: var(--card-radius);
+            padding: 24px; text-align: center; color: rgba(255,255,255,0.85);
+            font-size: 0.82rem; line-height: 1.8; margin-top: 26px;
+        }
+        .footer strong { color: white; font-size: 0.9rem; }
+        .footer .back-home { margin-top: 12px; }
+        .footer .back-home a { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35); color: #fff; text-decoration: none; padding: 6px 18px; border-radius: 20px; font-size: 13px; }
+        @media (max-width: 640px) {
+            .data-grid { grid-template-columns: repeat(2, 1fr); }
+            .header { padding: 28px 16px 22px; }
+            .news-card, .topic-card { padding: 16px; }
+            table { font-size: 0.75rem; }
+            th, td { padding: 7px 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-inner">
+            <span class="issue-badge">盛世消费体验研究院 · 2026年第43期 · 第52周</span>
+            <h1>🚗 汽车市场每周情报</h1>
+            <div class="meta">
+                <span class="badge">📅 2026年12月21日（12月第3周）</span>
+                <span class="badge">🚗 汽车行业专题</span>
+                <span class="badge">📊 数据周期：2026.12.15 - 12.21</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="back-btn-top"><a href="index.html">← 返回往期目录</a></div>
+
+        <div class="section-title">📈 数据速览</div>
+        <div class="data-grid">
+            <div class="data-card">
+                <div class="num">1030.3万辆</div>
+                <div class="label">1-11月汽车出口<br>首破千万 同比 +62.4%</div>
+            </div>
+            <div class="data-card v2">
+                <div class="num">72.6%</div>
+                <div class="label">11月新能源零售渗透率<br>同比提升13.2个百分点</div>
+            </div>
+            <div class="data-card v3">
+                <div class="num">50.02万辆</div>
+                <div class="label">比亚迪11月销量<br>创年内单月新高</div>
+            </div>
+            <div class="data-card v4">
+                <div class="num">50.2%</div>
+                <div class="label">1-11月新能源出口占比<br>连续6个月过半</div>
+            </div>
+            <div class="data-card v5">
+                <div class="num">38,343辆</div>
+                <div class="label">鸿蒙智行11月交付<br>环比 +14.3%</div>
+            </div>
+            <div class="data-card v6">
+                <div class="num">115款</div>
+                <div class="label">广州车展首发新车<br>创历史新高</div>
+            </div>
+        </div>
+
+        <div class="summary-box">
+            <h3>📌 核心摘要</h3>
+            <ul>
+                <li><strong>出口跨过千万辆门槛：</strong>1-11月中国汽车累计出口1030.3万辆，同比增长62.4%，年度出口首次突破1000万辆；11月单月出口103.2万辆，连续6个月站稳百万辆级，新能源占比连续6个月超过50%，出口均价持续抬升，产业迎来结构性红利。</li>
+                <li><strong>新能源渗透率再上台阶：</strong>11月新能源乘用车零售渗透率升至72.6%，同比提高13.2个百分点；新能源新车销量占汽车总销量的66.4%，而燃油车零售同比大跌48%，"燃油加速萎缩、新能源韧性领跑"成为全年主线。</li>
+                <li><strong>智驾商业化站在分岔口：</strong>十余天内近十家车企公布智驾收费方案，特斯拉、蔚来、华为、小鹏走买断或订阅路线，理想、零跑坚守免费；行业1-10月销售利润率仅3.2%，"算力烧钱"倒逼车企把辅助驾驶从卖车附赠品变成独立生意。</li>
+                <li><strong>年末冲刺座次分化：</strong>零跑11月交付11.18万辆连续5个月破10万，年度百万目标触手可及；吉利12月仍需卖59.21万辆、奇瑞需42.14万辆，压力陡增；极氪已提前完成30万辆目标，广州车展115款首发新车为2027年定调。</li>
+            </ul>
+        </div>
+
+        <div class="section-title">🗞️ 市场大势</div>
+
+        <div class="news-card">
+            <h4>1. 中国汽车出口首破千万辆：1-11月1030.3万辆，新能源占比过半</h4>
+            <p>中国汽车工业协会12月10日发布数据显示，2026年1-11月中国汽车累计出口1030.3万辆，同比增长62.4%，年度出口量首次站上1000万辆级台阶，创历史新高。11月单月出口103.2万辆，环比下降3.2%、同比增长41.8%，自6月以来已连续6个月保持在100万辆以上。结构上看，新能源汽车成为主引擎：前11月新能源汽车出口517.4万辆，占出口总量的50.2%，同比增长1.2倍；11月新能源出口56.2万辆，同比大增86.9%，占比连续6个月超过50%。分车企看，前11月奇瑞出口193.64万辆、比亚迪167.99万辆、上汽147.95万辆、吉利101.21万辆，6家头部车企出口占比超74%。中汽协副秘书长陈士华表示，竞争优势已从过去的性价比转向以新能源为核心的体系化竞争力。乘联分会崔东树预测，2026年中国汽车出口有望达到1150万至1200万辆。值得关注的是，1-11月国内汽车销量同比下降5.6%，出口贡献度已超35%，海外市场成为对冲内需下滑的关键支撑。</p>
+            <a class="src" href="https://paper.people.com.cn/rmrbhwb/pc/content/202612/12/content_30196043.html" target="_blank">来源：人民日报海外版 / 中国汽车工业协会 / 新京报</a>
+        </div>
+
+        <div class="news-card">
+            <h4>2. 新能源渗透率升至72.6%，燃油车零售同比腰斩48%</h4>
+            <p>12月8日，乘用车市场信息联席分会发布《2026年11月份全国乘用车市场分析》。11月全国乘用车零售171.7万辆，同比下降22.9%、环比增长4.2%；其中新能源乘用车零售124.6万辆，同比下降5.8%、环比增长11.8%，新能源零售渗透率升至72.6%，同比提高13.2个百分点、环比提高4.9个百分点，厂商批发渗透率也达到70.0%，批发与零售双双突破七成。与之形成鲜明对比的是燃油车加速萎缩：11月常规燃油乘用车零售仅47万辆，同比下降48%、环比下降12%，其中纯燃油车大跌55%，普通混合动力车则同比增长36%。中汽协口径下，11月新能源汽车产销分别完成210.9万辆和205万辆，同比增长12.2%和12.5%，新能源新车销量占新车总销量的66.4%；1-11月新能源累计销量1646.1万辆，占比达56%。乘联分会将11月主线概括为"燃油加速萎缩、新能源韧性领跑"——新能源零售降幅比大盘小17.1个百分点，但首购群体购买力释放不足、A00级和A级市场低迷，仍是抑制总量回暖的结构性难题。</p>
+            <a class="src" href="https://www.sctv.com/news/2130237247809654785" target="_blank">来源：乘联分会 / 四川网络广播电视台 / 腾讯新闻</a>
+        </div>
+
+        <div class="news-card">
+            <h4>3. 智驾收费潮集中落地，行业销售利润率却跌至3.2%</h4>
+            <p>2026年12月，"多家车企智驾要收费"持续刷屏，把智能驾驶拉回收费账本。短短十余天内，特斯拉、蔚来、宝马、小鹏等先后释放收费信号：特斯拉在华下架3.2万元增强版套件、仅保留6.4万元买断方案；蔚来NOP+维持380元/月订阅；华为乾崑ADS Max买断3.6万元、年卡4999元；小鹏宣布图灵AI智驾将于2027年二季度推出订阅服务。而理想汽车两度重申"L2阶段不对高阶辅助驾驶软件额外收费"，上汽大众、零跑、小米同样维持免费，收费与免费两条路线分化清晰。背后是沉重的算力账本：按2026年国内智算行情，1 EFLOPS云端算力年租赁约2亿元，头部车企部署10 EFLOPS量级年算力开支近20亿元。工信部数据显示，2026年新车L2级辅助驾驶渗透率已达约七成，但1-10月国内汽车行业销售利润率仅3.2%，规模以上汽车制造业利润总额同比下降26%至2866.7亿元。华为智能汽车解决方案BU CEO靳玉志指出，所谓"随车免费"本质是把成本计入车价，只有销量规模足够大才能摊薄持续投入的成本。</p>
+            <a class="src" href="https://www.bitauto.com/article/1003115386022" target="_blank">来源：易车 / 每日经济新闻 / 山东财经网 / 界面新闻</a>
+        </div>
+
+        <div class="section-title">🔍 重点专题</div>
+
+        <div class="topic-card">
+            <span class="topic-tag">收费专题</span>
+            <h4>专题一：智驾商业化分水岭——买断、订阅、免费三条路线同台竞技</h4>
+            <p>2026年12月成为智能驾驶商业化的关键节点。国内市场目前形成三类清晰路径：一是一次性买断，特斯拉中国保留6.4万元顶配套件买断、比亚迪天神之眼B激光雷达版1.2万元选装；二是按月或按年订阅，蔚来NOP+定价380元/月，华为乾崑ADS Pro连续包月249元；三是延时收费，国产新世代宝马iX3城区领航免费3年、到期后按年续费。与之相对，理想、零跑、小米明确现阶段高阶智驾全系免费，比亚迪天神之眼C级基础辅助驾驶也全系标配免费。特斯拉2026年三季度业绩会披露全球FSD付费用户达174万，其中约一半选择订阅，有机构估算年经常性收入接近10亿美元，但相比多年研发投入仍显不足。这场收费实验的核心矛盾在于：车企需要为端到端大模型的云端训练、数据标注和持续OTA寻找可持续的商业循环，而用户已习惯"买车即赠智驾"，二次付费的接受度仍是未知数。可以预见，2027年智驾收费标准与事故责任划分将成为行业博弈焦点。</p>
+            <table>
+                <tr><th>车企/品牌</th><th>收费模式</th><th>价格方案</th><th>路线立场</th></tr>
+                <tr><td>特斯拉中国</td><td>一次性买断</td><td>6.4万元套件（已下架3.2万EAP）</td><td>买断派，美国FSD为99美元/月订阅</td></tr>
+                <tr><td>华为乾崑</td><td>买断+订阅双轨</td><td>ADS Max买断3.6万、年卡4999元、月卡720元</td><td>多档位灵活收费</td></tr>
+                <tr><td>蔚来</td><td>纯订阅</td><td>NOP+ 380元/月，新车主赠5年权益</td><td>订阅派，已下架买断选项</td></tr>
+                <tr><td>小鹏</td><td>预告订阅</td><td>图灵AI智驾2027年Q2推出，价格待定</td><td>从全系标配转向订阅</td></tr>
+                <tr><td>宝马</td><td>延时收费</td><td>城区领航免费3年，延长包2.5万元</td><td>免费期后按年续费</td></tr>
+                <tr><td>理想/零跑/小米</td><td>免费标配</td><td>L2阶段高阶辅助驾驶不额外收费</td><td>免费派，成本计入车价</td></tr>
+            </table>
+            <p>数据来源：各车企官方公告、21世纪经济报道、易车、界面新闻整理</p>
+        </div>
+
+        <div class="topic-card">
+            <span class="topic-tag">出海专题</span>
+            <h4>专题二：从"卖出去"到"扎下根"——千万辆时代的六大转变</h4>
+            <p>中国汽车出口跨过千万辆门槛后，行业讨论的焦点已从"能不能卖出去"转向"能不能全球站稳、赚钱、扎根"。中国汽车报分析指出，下一个千万辆将呈现六大不同：其一，新能源出口占比更高，1-11月已达50.2%，插混对发展中国家出口保持增长，产品结构从纯电代步转向插混、增程多元并进；其二，全面进入本地"扎根时代"，欧盟拟议规则要求汽车在当地组装且除电池外七成零部件来自本地，倒逼车企从整车出口转向海外建厂、CKD组装与本地研发；其三，输出整套电动化、智能化方案，用产品重新定义当地需求；其四，头部格局稳定，前11月6家车企出口占比超74%；其五，插混累计增速超过纯电，前11月纯电出口316.4万辆增长1.1倍、插混201万辆增长1.4倍；其六，全球版图多点开花，出口前十市场涵盖俄罗斯、巴西、英国、比利时、墨西哥等。零跑B10已在西班牙萨拉戈萨工厂量产并与欧宝签署联合开发协议，奇瑞提出从"走出去"到"融进去"的全球化3.0战略，小鹏宣布2027年海外销量再翻倍的"全球GO"计划——本地化率正成为新的竞争门槛。</p>
+            <table>
+                <tr><th>车企</th><th>1-11月出口量</th><th>同比变化</th><th>全球化动作</th></tr>
+                <tr><td>奇瑞汽车</td><td>193.64万辆</td><td>+61.4%</td><td>全球化3.0战略，接近200万辆规模</td></tr>
+                <tr><td>比亚迪</td><td>167.99万辆</td><td>11月出口+31%</td><td>Q3全球销量132万辆升至第四</td></tr>
+                <tr><td>上汽集团</td><td>147.95万辆</td><td>稳增长</td><td>欧洲市场本地化布局</td></tr>
+                <tr><td>吉利汽车</td><td>101.21万辆</td><td>提前达标</td><td>出口目标上调至92万辆后提前完成</td></tr>
+                <tr><td>长安汽车</td><td>约92.3万辆</td><td>稳增长</td><td>海外渠道持续拓展</td></tr>
+                <tr><td>长城汽车</td><td>约61万辆</td><td>稳增长</td><td>海外工厂与KD组装并进</td></tr>
+            </table>
+            <p>数据来源：中国汽车工业协会、人民日报海外版、中国汽车报、新京报整理</p>
+        </div>
+
+        <div class="section-title">🏭 品牌/企业动态</div>
+
+        <div class="brand-card">
+            <h4>比亚迪：11月销量50.02万辆创年内新高，海外出口同比增31%</h4>
+            <p>12月1日晚，比亚迪披露2026年11月产销快报：11月新能源汽车产量与销量均为50.02万辆，创年内单月新高，其中纯电动销量32.25万辆、插电式混合动力销量17.06万辆，同比增长约4.2%。11月出口新能源汽车17.28万辆，同比增长约31%，海外市场成为全年最大亮点。今年前11个月，比亚迪累计新能源汽车销量412.19万辆，同比下滑1.44%，但累计出口表现强劲。2026年第三季度，比亚迪全球汽车销量达132万辆，同比增长19%，首次升至全球车企季度销量榜第四位，超过通用和Stellantis集团。新能源汽车累计销量已超1920万辆，规模优势持续扩大。</p>
+        </div>
+
+        <div class="brand-card">
+            <h4>零跑：11月交付11.18万辆，年度百万目标一步之遥</h4>
+            <p>零跑汽车11月全球交付111823辆，同比增长59%，在连续4个月突破10万辆后，将新势力月销量纪录提升到11万辆以上，稳居榜单首位。前11个月累计交付884489辆，距离100万辆年度目标仅差115511辆，12月只需比11月增加3688辆即可达标。海外市场提供巨大增幅，全年累计出口超20万辆提前达成目标；10月16日零跑B10在西班牙萨拉戈萨工厂量产，11月20日又与欧宝签署合作协议共同开发C级SUV，计划2028年上市。不过增收不增利困境仍在：三季度营收317亿元，净利润同比明显下滑，靠卖车赚钱依然不易。</p>
+        </div>
+
+        <div class="brand-card">
+            <h4>鸿蒙智行：11月五界交付38343辆，成交均价逼近40万元</h4>
+            <p>华为鸿蒙智行12月1日发布数据显示，11月问界、智界、享界、尊界、尚界"五界"合计交付38343辆新车，较10月的33537辆环比增长14.3%，呈现回暖迹象。鸿蒙智行方面表示，11月全系车型成交均价已接近40万元，截至11月底历史累计交付达163万辆，高端定位稳固。在广州车展上，鸿蒙智行携五界齐聚羊城，带来享界V8、尚界Z7T星野套装版等覆盖不同细分市场的产品，并展示华为全新一代巨鲸电池平台与途灵平台，强调把智驾联动、智能网联数据安全纳入整体安全框架，构建综合安全体系。</p>
+        </div>
+
+        <div class="brand-card">
+            <h4>小鹏：11月首破6万辆，VLA 3.0具身智能架构亮相</h4>
+            <p>小鹏集团11月销量60041辆，同比增长63.47%，继10月首破5万辆之后再度实现跨越。广州车展上，小鹏正式发布VLA 3.0图灵具身智能架构，何小鹏提出用一套通用的感知、推理、规划、控制逻辑打通乘用车、Robotaxi、人形机器人和飞行汽车，全部共享同一套AI大脑；高阶通用人形机器人IRON登台演讲并承担导购导览任务。同时小鹏宣布2027年将有5款全球车型登陆海外市场，P7计划于二季度进入欧洲，并发布"全球GO"计划，目标2027年海外销量在2026年基础上再翻一倍。智驾方面，图灵AI智驾拟于2027年二季度推出订阅服务。</p>
+        </div>
+
+        <div class="brand-card">
+            <h4>蔚来：11月交付34323辆，萤火虫单月首破万</h4>
+            <p>蔚来11月交付新车34323辆，其中蔚来品牌16148辆、乐道品牌7745辆、firefly萤火虫品牌10430辆，萤火虫单月销量首次突破万辆。1-11月累计交付368870辆，同比增长32.74%，创历史新高。李斌在广州车展透露，公司正与保时捷、宝马、奔驰、奥迪等豪华品牌门店合作改造为三品牌综合门店，已有几十家试点，2027年计划部署接近200家。同时蔚来发布世界模型NWM 3.0和情感智能NOMI 4.0，已上线各类智能体超7500个、累计运行实例突破290万个，以AI驱动组织变革。吉利汽车也已在规划开发换电车型，蔚来换电网络采取有限开放策略。</p>
+        </div>
+
+        <div class="section-title">🔮 趋势展望</div>
+
+        <div class="trend-card">
+            <h4>下阶段关注要点</h4>
+            <ul>
+                <li><strong>全年出口冲刺1150万辆：</strong>崔东树预测2026年出口有望达1150万至1200万辆，12月出口表现将决定最终落点；海外本地化率、插混与增程产品结构将成下一阶段竞争核心。</li>
+                <li><strong>智驾收费规则成型：</strong>2027年买断、订阅与免费三派将继续博弈，付费用户规模、事故责任划分与消费者权益保护将成为政策与舆论焦点，智驾从卖点变为独立利润中心。</li>
+                <li><strong>年末座次尘埃落定：</strong>吉利12月需卖59.21万辆、奇瑞需42.14万辆、零跑需11.55万辆，最后一个月冲刺将决定全年榜单；新势力"月销3万辆"已从安全线变为入门门槛。</li>
+                <li><strong>2027存量淘汰赛：</strong>广州车展释放清晰信号——新势力集体放缓新车首发，转向智能、出海与盈利；行业利润率仅3.2%，兼并重组与弱势品牌出清将急剧加速。</li>
+                <li><strong>BBA反攻主流价格带：</strong>宝马新世代i3下探至24.99万元、奔驰纯电GLC 350L降至29.99万元，豪华品牌以技术换代+价格下探正面争夺主流市场，自主品牌向上突破面临更强阻力。</li>
+            </ul>
+        </div>
+
+        <div class="source-box">
+            <h4>📚 数据来源说明</h4>
+            <p>本报告数据引自中国汽车工业协会（中汽协）、乘用车市场信息联席分会（乘联分会）、工业和信息化部公开数据，及以下媒体公开报道：<br>
+            • 人民日报海外版《中国汽车年出口迎来千万辆时刻》：<a href="https://paper.people.com.cn/rmrbhwb/pc/content/202612/12/content_30196043.html" style="color:#118ab2;">people.com.cn</a><br>
+            • 新京报《中国汽车出口首超千万辆，新能源占比过半》：<a href="https://m.bjnews.com.cn/detail/1796906456168080.html" style="color:#118ab2;">bjnews.com.cn</a><br>
+            • 中国汽车报《下一个1000万辆有啥不同》：<a href="http://www.cnautonews.com/xinnengyuan/2026/12/14/detail_20261214395746.html" style="color:#118ab2;">cnautonews.com</a><br>
+            • 四川网络广播电视台《11月新能源车渗透率升至72.6%》：<a href="https://www.sctv.com/news/2130237247809654785" style="color:#118ab2;">sctv.com</a><br>
+            • 易车《智驾收费潮来了，免费派反手加码》：<a href="https://www.bitauto.com/article/1003115386022" style="color:#118ab2;">bitauto.com</a><br>
+            • 每日经济新闻《115辆首发新车创新高，广州车展看点换了》：<a href="https://www.nbd.com.cn/articles/2026-12-02/4666286.html" style="color:#118ab2;">nbd.com.cn</a><br>
+            • 新浪新闻《极氪已达标，吉利缺口60万：车企12月冲刺》：<a href="https://sina.cn/news/detail/5371624174132012.html" style="color:#118ab2;">sina.cn</a><br>
+            • 上海证券报《新能源车企最新业绩披露》：<a href="https://www.cnstock.com/commonDetail/836917" style="color:#118ab2;">cnstock.com</a><br>
+            • 比亚迪官方《11月销售突破50万辆》：<a href="https://byd.com/cn/detail641" style="color:#118ab2;">byd.com</a><br>
+            所有数据截至2026年12月21日，仅供参考，不构成投资建议。</p>
+        </div>
+
+        <div class="footer">
+            <strong>盛世消费体验研究院 · 汽车市场每周情报</strong><br>
+            2026年第43期 · 第52周 · 编辑发布：市场研究组<br>
+            ⭐ 第1周 家电情报 | ⭐ 第2周 数码情报 | ⭐ 第3周 汽车情报 | ⭐ 第4周 综合情报<br>
+            <div class="back-home"><a href="index.html">← 返回往期目录</a></div>
+        </div>
+    </div>
+</body>
+</html>
